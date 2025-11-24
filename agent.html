@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Virtual Desktop Agent</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-brand">
+                <span class="nav-icon">🖥️</span>
+                <span class="nav-text">Azure Virtual Desktop Information Agent</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">
+                    <span class="nav-link-icon">🏠</span> Home
+                </a>
+                <a href="#" class="nav-link active">
+                    <span class="nav-link-icon">🔍</span> AVD Agent
+                </a>
+                <a href="#" class="nav-link">
+                    <span class="nav-link-icon">🛡️</span> Privacy
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="agent-container">
+        <section class="agent-header">
+            <h1 class="agent-title">Azure Virtual Desktop Agent</h1>
+            <p class="agent-subtitle">Enter a natural-language question about your AVD environment. The app will determine the workflow, scope, and resource type and then execute the corresponding workflow.</p>
+        </section>
+
+        <section class="query-section">
+            <div class="query-container">
+                <label for="question" class="query-label">Question</label>
+                <textarea 
+                    id="question" 
+                    class="query-input" 
+                    placeholder="show me configuration details for host pools we have in subscription BHS-OrgConn-VIRT-AVD-00072 configured for preferred app group desktop"
+                    rows="3"
+                ></textarea>
+                <button id="runQuery" class="run-button">
+                    <span class="button-icon">▶️</span>
+                    Run
+                </button>
+            </div>
+        </section>
+
+        <section id="analysisResult" class="analysis-section" style="display: none;">
+            <div class="analysis-header">
+                <span class="analysis-icon">🔧</span>
+                <h2>Analysis Result</h2>
+            </div>
+
+            <div class="workflow-details">
+                <div class="detail-row">
+                    <span class="detail-label">Workflow</span>
+                    <span class="detail-value workflow-badge">Inventory Details</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Scope Filters</span>
+                    <span class="detail-value scope-badge">subscription</span>
+                    <span class="detail-text">BHS-OrgConn-VIRT-AVD-00072</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Tag Filters</span>
+                    <span class="detail-value">No tag filters applied</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Health State Filters</span>
+                    <span class="detail-value">No health state filters applied</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Host Pool Config Filters</span>
+                    <span class="detail-value config-badge">App Groups: Desktop</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Resource Type</span>
+                    <span class="detail-value">Microsoft.DesktopVirtualization/hostPools</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Resource Name</span>
+                    <span class="detail-value">BHS-OrgConn-VIRT-AVD-00072</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="workflowResults" class="results-section" style="display: none;">
+            <div class="results-header">
+                <span class="results-icon">✅</span>
+                <h2>Workflow Execution Results</h2>
+            </div>
+
+            <div class="inventory-details">
+                <h3>Inventory Details</h3>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-number">131</div>
+                        <div class="stat-label">Total Resources Found</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">40</div>
+                        <div class="stat-label">Filtered Resources</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">1</div>
+                        <div class="stat-label">Active Filters</div>
+                    </div>
+                </div>
+
+                <div class="resource-details">
+                    <h4>Resource Details</h4>
+                    
+                    <div class="resource-card">
+                        <div class="resource-header">
+                            <span class="resource-icon">📋</span>
+                            <span class="resource-name">vdpool-virt-avd-prd-eastus-001</span>
+                            <span class="resource-env">BEACH - Production</span>
+                        </div>
+                        
+                        <div class="resource-content">
+                            <div class="resource-column">
+                                <h5>Azure Stack HCI</h5>
+                                <div class="info-section">
+                                    <h6>Basic Information</h6>
+                                    <div class="info-item">
+                                        <span class="info-label">Resource ID</span>
+                                        <span class="info-value">/subscriptions/c8e65edd-8893-4f4d-bedf-976576266244d/resourceGroups/rg-virt-avd-prd-eastus-020/providers/Microsoft.DesktopVirtualization/hostpools/vdpool-virt-avd-prd-eastus-001</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Resource Group</span>
+                                        <span class="info-value">rg-virt-avd-prd-eastus-020</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Subscription</span>
+                                        <span class="info-value">c8e65edd-8893-4f4d-bedf-976576266244d</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-label">Location</span>
+                                        <span class="location-badge">eastus</span>
+                                    </div>
+                                </div>
+
+                                <div class="tags-section">
+                                    <h6>Tags</h6>
+                                    <div class="tags-container">
+                                        <span class="tag">DataClassification: General</span>
+                                        <span class="tag">CostCenter: 176970</span>
+                                        <span class="tag">SolutionDescription: Resources for AVD</span>
+                                        <span class="tag">Department: 8415603</span>
+                                        <span class="tag">SolutionName: AVD</span>
+                                        <span class="tag">WorkloadType: VIRT</span>
+                                        <span class="tag">SolutionCode: 00072</span>
+                                        <span class="tag">VM Name: ssp-avdmgmt</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="resource-column">
+                                <h5>Configuration</h5>
+                                <div class="config-grid">
+                                    <div class="config-item">
+                                        <span class="config-label">Host Pool Type</span>
+                                        <span class="config-value pooled-badge">Pooled</span>
+                                    </div>
+                                    <div class="config-item">
+                                        <span class="config-label">Load Balancer</span>
+                                        <span class="config-value">BreadthFirst</span>
+                                    </div>
+                                    <div class="config-item">
+                                        <span class="config-label">Max Session Limit</span>
+                                        <span class="config-value">15</span>
+                                    </div>
+                                    <div class="config-item">
+                                        <span class="config-label">Preferred App Group</span>
+                                        <span class="config-value">Desktop</span>
+                                    </div>
+                                    <div class="config-item">
+                                        <span class="config-label">Start VM on Connect</span>
+                                        <span class="config-value enabled-badge">Enabled</span>
+                                    </div>
+                                </div>
+
+                                <div class="rdp-config">
+                                    <h6>RDP Configuration</h6>
+                                    <div class="rdp-grid">
+                                        <div class="rdp-section">
+                                            <h6>Audio/Video</h6>
+                                            <div class="rdp-item">
+                                                <span class="rdp-label">Audio Capture Mode</span>
+                                                <span class="rdp-value">i:1</span>
+                                            </div>
+                                            <div class="rdp-item">
+                                                <span class="rdp-label">Audio Mode</span>
+                                                <span class="rdp-value">i:1</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="rdp-section">
+                                            <h6>Devices</h6>
+                                            <div class="rdp-item">
+                                                <span class="rdp-label">Devices to Redirect</span>
+                                                <span class="rdp-value">s:*</span>
+                                            </div>
+                                            <div class="rdp-item">
+                                                <span class="rdp-label">Drives to Redirect</span>
+                                                <span class="rdp-value">s:*</span>
+                                            </div>
+                                            <div class="rdp-item">
+                                                <span class="rdp-label">Redirect Clipboard</span>
+                                                <span class="rdp-value enabled-small">Enabled</span>
+                                            </div>
+                                            <div class="rdp-item">
+                                                <span class="rdp-label">Redirect COM Ports</span>
+                                                <span class="rdp-value enabled-small">Enabled</span>
+                                            </div>
+                                            <div class="rdp-item">
+                                                <span class="rdp-label">Redirect Printers</span>
+                                                <span class="rdp-value enabled-small">Enabled</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/agent.js"></script>
+</body>
+</html>

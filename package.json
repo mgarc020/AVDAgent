@@ -1,0 +1,24 @@
+{
+  "name": "avd-information-agent",
+  "version": "1.0.0",
+  "description": "Azure Virtual Desktop Information Agent - AI-powered AVD environment management",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve . --listen 3000"
+  },
+  "keywords": [
+    "azure",
+    "virtual-desktop",
+    "avd",
+    "ai",
+    "enterprise",
+    "infrastructure"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/avd-information-agent.git"
+  }
+}
